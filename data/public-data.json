@@ -1,0 +1,56 @@
+[
+  {
+    "id": "betxi-bonificacion-tasa-basura",
+    "municipio": "Betxí",
+    "titulo": "Bonificación Social Tasa de Basura",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "Reducción de hasta el 75 % en la tasa de recogida y tratamiento de residuos para familias numerosas, monoparentales y jubilados que cumplan los requisitos de renta.",
+    "url_fuente": "https://betxi.sedelectronica.es/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-bonificacion-ibi-icio-placas",
+    "municipio": "Betxí",
+    "titulo": "Bonificación IBI e ICIO por Placas Solares",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "Bonificación del 50 % en el Impuesto sobre Bienes Inmuebles (IBI) durante 3 años y del 95 % en el ICIO por la instalación de sistemas de autoconsumo solar.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/normativa-municipal/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-reduccion-tasa-vados",
+    "municipio": "Betxí",
+    "titulo": "Tasa por Entrada de Vehículos (Vados)",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "Solicitud de alta, baja o modificación de placa de vado permanente, con reducción aprobada del 10 % en la ordenanza fiscal vigente.",
+    "url_fuente": "https://betxi.sedelectronica.es/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-certificado-empadronamiento",
+    "municipio": "Betxí",
+    "titulo": "Volante y Certificado de Empadronamiento",
+    "categoria": "Trámites",
+    "descripcion": "Obtención inmediata de volante individual o colectivo de residencia en el Padrón Municipal de Habitantes mediante certificado digital o Cl@ve.",
+    "url_fuente": "https://betxi.sedelectronica.es/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-ayudas-emergencia-social",
+    "municipio": "Betxí",
+    "titulo": "Ayudas Económicas Municipales de Emergencia",
+    "categoria": "Subvenciones y Ayudas",
+    "descripcion": "Prestaciones económicas puntuales destinadas a cubrir necesidades básicas urgentes de unidades familiares en situación de vulnerabilidad social.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/normativa-municipal/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-licencia-obra-menor",
+    "municipio": "Betxí",
+    "titulo": "Declaración Responsable de Obra Menor",
+    "categoria": "Urbanismo",
+    "descripcion": "Tramitación para reformas interiores, reparaciones o pequeñas actuaciones constructivas que no alteran la estructura ni la fachada del inmueble.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
+    "actualizado": "2026"
+  }
+]
