@@ -12,6 +12,11 @@ public class JsonCatalogService
         _jsonFilePath = jsonFilePath;
     }
 
+/// <summary>
+/// Loads chat requests from a JSON file and returns them as a list of ChatRequest objects.
+/// </summary>
+/// <returns></returns>
+/// <exception cref="FileNotFoundException"></exception>
     public async Task<List<ChatRequest>> LoadChatRequestsAsync()
     {
         if (!File.Exists(_jsonFilePath))
