@@ -7,29 +7,43 @@ using OpenAI;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Cargar la clave de API de forma segura desde User Secrets 
+// Configurar CORS para permitir solicitudes desde el frontend en localhost:3000
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+// Cargar la clave de API de forma segura desde User Secrets 
 var apiKey = builder.Configuration["AI:GeminiApiKey"]; 
 if (string.IsNullOrEmpty(apiKey)) { 
     throw new InvalidOperationException("Falta 'AI:GeminiApiKey' en User Secrets. Ejecuta: dotnet user-secrets set \"AI: GeminiApiKey\" \"TU_CLAVE\""); 
 }
 
-// 2. Inyectar el servicio de catálogo JSON de datos públicos 
+// Inyectar el servicio de catálogo JSON de datos públicos 
 builder.Services.AddSingleton(new JsonCatalogService("data/public-data.json"));
 
-// 3. Configurar el cliente de Google AI Studio mediante el endpoint compatible de OpenAI 
+// Configurar el cliente de Google AI Studio mediante el endpoint compatible de OpenAI 
 var openAiOptions = new OpenAIClientOptions { 
     Endpoint = new Uri("https://generativelanguage.googleapis.com/v1beta/openai/") 
 };
 
 var openAiClient = new OpenAIClient(new ApiKeyCredential(apiKey), openAiOptions);
 
-// 4. Mapear Gemini Flash a la interfaz agnóstica IChatClient de Microsoft.Extensions.AI 
+// Mapear Gemini Flash a la interfaz agnóstica IChatClient de Microsoft.Extensions.AI 
 IChatClient chatClient = openAiClient.GetChatClient("gemini-2.0-flash").AsIChatClient(); 
 builder.Services.AddSingleton(chatClient); 
 
 var app = builder.Build();
 
-// 5. Endpoint para manejar solicitudes de chat y devolver respuestas en streaming
+// Activar el middleware de CORS antes de definir los endpoints 
+app.UseCors();
+
+// Endpoint para manejar solicitudes de chat y devolver respuestas en streaming
 app.MapPost("/api/chat/stream", 
     async ( ChatRequest request, IChatClient client, JsonCatalogService catalogService, CancellationToken ct) => {
         // Cargar solicitudes de chat desde el catálogo JSON
