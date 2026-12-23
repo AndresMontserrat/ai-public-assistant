@@ -21,3 +21,13 @@ ai-public-assistant/
        └── copilot-instructions.md    # Reglas de contexto para GitHub Copilot
 
 ```
+
+## :nut_and_bolt: Depuración
+
+Para lanzar el API:
+
+> dotnet run --project apps\api\api.csproj --launch-profile http
+
+Para lanzar la WebAPP:
+
+> npm.cmd run dev --prefix apps\web

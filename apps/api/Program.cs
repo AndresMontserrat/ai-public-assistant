@@ -36,7 +36,7 @@ var openAiOptions = new OpenAIClientOptions {
 var openAiClient = new OpenAIClient(new ApiKeyCredential(apiKey), openAiOptions);
 
 // Mapear Gemini Flash a la interfaz agnóstica IChatClient de Microsoft.Extensions.AI 
-IChatClient chatClient = openAiClient.GetChatClient("gemini-2.0-flash").AsIChatClient(); 
+IChatClient chatClient = openAiClient.GetChatClient("gemini-3.6-flash").AsIChatClient(); 
 builder.Services.AddSingleton(chatClient); 
 
 var app = builder.Build();
