@@ -9,22 +9,25 @@ public class JsonCatalogService
 
     public JsonCatalogService(string jsonFilePath)
     {
-        _jsonFilePath = jsonFilePath;
+        _jsonFilePath = Path.GetFullPath(jsonFilePath);
     }
 
 /// <summary>
-/// Loads chat requests from a JSON file and returns them as a list of ChatRequest objects.
+/// Loads public data entries from a JSON file and returns them as a list of PublicDataEntry objects.
 /// </summary>
 /// <returns></returns>
 /// <exception cref="FileNotFoundException"></exception>
-    public async Task<List<ChatRequest>> LoadChatRequestsAsync()
+    public async Task<List<PublicDataEntry>> LoadPublicDataAsync(CancellationToken cancellationToken = default)
     {
         if (!File.Exists(_jsonFilePath))
         {
-            throw new FileNotFoundException($"The JSON file at {_jsonFilePath} was not found.");
+            throw new FileNotFoundException($"The public data file was not found at '{_jsonFilePath}'.", _jsonFilePath);
         }
 
-        var jsonString = await File.ReadAllTextAsync(_jsonFilePath);
-        return JsonSerializer.Deserialize<List<ChatRequest>>(jsonString) ?? new List<ChatRequest>();
+        await using var fileStream = File.OpenRead(_jsonFilePath);
+        return await JsonSerializer.DeserializeAsync<List<PublicDataEntry>>(
+                   fileStream,
+                   cancellationToken: cancellationToken)
+               ?? throw new JsonException($"The public data file at '{_jsonFilePath}' must contain a JSON array.");
     }
 }

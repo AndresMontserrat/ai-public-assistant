@@ -9,7 +9,7 @@ export async function streamChat(
     onToken: (token: string) => void,
     signal: AbortSignal
 ): Promise<void> {
-    const response = await fetch('http://localhost:5245/api/chat/stream', {
+    const response = await fetch('/api/chat/stream', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -17,19 +17,39 @@ export async function streamChat(
         body: JSON.stringify({ message }),
         signal,
     });
-    if (!response.ok || !response.body) { 
-        throw new Error(`Error en la API: ${response.statusText}`); 
+    if (!response.ok) {
+        const errorMessage = (await response.text()).trim();
+        throw new Error(
+            `Error en la API (${response.status}): ${errorMessage || response.statusText}`
+        );
+    }
+    if (!response.body) {
+        throw new Error('Error en la API: la respuesta no contiene un flujo de datos.');
     }
 
     // Create a reader to read the response body as a stream
     const reader = response.body.getReader();
     // Create a TextDecoder to decode the stream into text
     const decoder = new TextDecoder('utf-8');
-    // Read the stream in chunks and call onToken for each chunk
-    while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const token = decoder.decode(value, { stream: true });
-        onToken(token);
+    try {
+        // Read the stream in chunks and call onToken for each chunk
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            const token = decoder.decode(value, { stream: true });
+            if (token) {
+                onToken(token);
+            }
+        }
+        // Flush any remaining text in the decoder
+        const finalToken = decoder.decode();
+        if (finalToken) {
+            onToken(finalToken);
+        }
+    } catch (error) {
+        throw new Error(`Error al leer el flujo de datos: ${error}`);
+    } finally {
+        // Release the reader lock on the response body
+        reader.releaseLock();
     }
 }

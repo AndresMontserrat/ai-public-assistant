@@ -12,5 +12,10 @@
     <PackageReference Include="Microsoft.Extensions.AI" Version="11.1.0" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />
   </ItemGroup>
-
+  <ItemGroup>
+    <Content Include="..\..\data\public-data.json"
+             Link="data\public-data.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

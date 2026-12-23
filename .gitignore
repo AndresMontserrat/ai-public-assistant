@@ -10,6 +10,11 @@
 *.userosscache 
 *.sln.docstates
 
+# Ignora archivos ejecutables o compilados sueltos 
+*.obj 
+*.exe 
+*.dll
+
 # ========================================== 
 # Node / React / TypeScript (apps/web) 
 # ==========================================

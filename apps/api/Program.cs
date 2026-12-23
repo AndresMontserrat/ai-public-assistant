@@ -25,7 +25,8 @@ if (string.IsNullOrEmpty(apiKey)) {
 }
 
 // Inyectar el servicio de catálogo JSON de datos públicos 
-builder.Services.AddSingleton(new JsonCatalogService("data/public-data.json"));
+builder.Services.AddSingleton(new JsonCatalogService(
+    Path.Combine(AppContext.BaseDirectory, "data", "public-data.json")));
 
 // Configurar el cliente de Google AI Studio mediante el endpoint compatible de OpenAI 
 var openAiOptions = new OpenAIClientOptions { 
@@ -45,37 +46,37 @@ app.UseCors();
 
 // Endpoint para manejar solicitudes de chat y devolver respuestas en streaming
 app.MapPost("/api/chat/stream", 
-    async ( ChatRequest request, IChatClient client, JsonCatalogService catalogService, CancellationToken ct) => {
-        // Cargar solicitudes de chat desde el catálogo JSON
-        var chatRequests = await catalogService.LoadChatRequestsAsync();
-
-        // Agregar la solicitud actual al historial
-        chatRequests.Add(request);
-
-        // Crear un mensaje de sistema que incluya el historial de solicitudes
-        var systemMessage = new ChatMessage(ChatRole.System, $"Historial de solicitudes: {string.Join(", ", chatRequests.Select(r => r.Message))}");
+    async (
+        ChatRequest request, 
+        IChatClient client, 
+        JsonCatalogService catalogService, 
+        HttpResponse httpResponse, 
+        CancellationToken ct) => {
+        
+         // Cargar los registros del catálogo público como contexto para el modelo
+        var publicData = await catalogService.LoadPublicDataAsync(ct);
+        var catalogContext = string.Join(
+            Environment.NewLine,
+            publicData.Select(entry => $"{entry.Municipio} | {entry.Titulo} | {entry.Categoria} | {entry.Descripcion}"));
+        
+        // Crear un mensaje del sistema con el contexto del catálogo público
+        var systemMessage = new ChatMessage(ChatRole.System, $"Datos públicos disponibles:\n{catalogContext}");
 
         // Crear un mensaje de usuario con la solicitud actual
         var userMessage = new ChatMessage(ChatRole.User, request.Message);
 
-        // Enviar los mensajes al modelo Gemini Flash y obtener la respuesta
-        var response = client.GetStreamingResponseAsync(new[] { systemMessage, userMessage }, cancellationToken: ct);
+        // Enviar los mensajes al modelo Gemini Flash y transmitir cada fragmento al cliente
+        httpResponse.ContentType = "text/plain; charset=utf-8";
+        var responseStream = client.GetStreamingResponseAsync(new[] { systemMessage, userMessage }, cancellationToken: ct);
 
-        // Leer la respuesta en streaming y construir la respuesta final
-        var answerBuilder = new StringBuilder();
-        await foreach (var update in response.WithCancellation(ct))
+        await foreach (var update in responseStream.WithCancellation(ct))
         {
-            answerBuilder.Append(update.Text);
+            if (!string.IsNullOrEmpty(update.Text))
+            {
+                await httpResponse.WriteAsync(update.Text, ct);
+                await httpResponse.Body.FlushAsync(ct);
+            }
         }
-
-        // Construir la respuesta final con fuentes y nota de confianza (simulada aquí)
-        var chatResponse = new AiPublicAssistant.Models.ChatResponse(
-            Answer: answerBuilder.ToString(),
-            SourcesUsed: new List<string> { "Fuente 1", "Fuente 2" },
-            ConfidenceNote: "Alta confianza"
-        );
-
-        return Results.Ok(chatResponse);
 });
 
 app.Run();
