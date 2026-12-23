@@ -4,6 +4,7 @@ using AiPublicAssistant.Models;
 using AiPublicAssistant.Services;
 using Microsoft.Extensions.AI;
 using OpenAI;
+using OpenAI.Chat;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,7 +21,8 @@ builder.Services.AddCors(options =>
 
 // Cargar la clave de API de forma segura desde User Secrets 
 var apiKey = builder.Configuration["AI:GeminiApiKey"]; 
-if (string.IsNullOrEmpty(apiKey)) { 
+if (string.IsNullOrWhiteSpace(apiKey))
+{
     throw new InvalidOperationException("Falta 'AI:GeminiApiKey' en User Secrets. Ejecuta: dotnet user-secrets set \"AI: GeminiApiKey\" \"TU_CLAVE\""); 
 }
 
@@ -32,12 +34,22 @@ builder.Services.AddSingleton(new JsonCatalogService(
 var openAiOptions = new OpenAIClientOptions { 
     Endpoint = new Uri("https://generativelanguage.googleapis.com/v1beta/openai/") 
 };
-
 var openAiClient = new OpenAIClient(new ApiKeyCredential(apiKey), openAiOptions);
+IChatClient geminiChatClient = openAiClient.GetChatClient("gemini-3.6-flash").AsIChatClient();
 
-// Mapear Gemini Flash a la interfaz agnóstica IChatClient de Microsoft.Extensions.AI 
-IChatClient chatClient = openAiClient.GetChatClient("gemini-3.6-flash").AsIChatClient(); 
-builder.Services.AddSingleton(chatClient); 
+// Configurar el cliente de OpenRouter mediante el endpoint compatible de OpenAI 
+var openRouterApiKey = builder.Configuration["AI:OpenRouterApiKey"];
+IChatClient? openRouterChatClient = null;
+if (!string.IsNullOrWhiteSpace(openRouterApiKey))
+{
+    var openRouterClient = new OpenAIClient(
+        new ApiKeyCredential(openRouterApiKey),
+        new OpenAIClientOptions { Endpoint = new Uri("https://openrouter.ai/api/v1") });
+    openRouterChatClient = openRouterClient.GetChatClient("openrouter/free").AsIChatClient();
+}
+
+// Registrar los clientes de chat para inyección de dependencias
+builder.Services.AddSingleton(new ChatClients(geminiChatClient, openRouterChatClient)); 
 
 var app = builder.Build();
 
@@ -48,9 +60,10 @@ app.UseCors();
 app.MapPost("/api/chat/stream", 
     async (
         ChatRequest request, 
-        IChatClient client, 
+        ChatClients clients, 
         JsonCatalogService catalogService, 
         HttpResponse httpResponse, 
+        ILogger<Program> logger,
         CancellationToken ct) => {
         
          // Cargar los registros del catálogo público como contexto para el modelo
@@ -60,23 +73,132 @@ app.MapPost("/api/chat/stream",
             publicData.Select(entry => $"{entry.Municipio} | {entry.Titulo} | {entry.Categoria} | {entry.Descripcion}"));
         
         // Crear un mensaje del sistema con el contexto del catálogo público
-        var systemMessage = new ChatMessage(ChatRole.System, $"Datos públicos disponibles:\n{catalogContext}");
+        var systemMessage = new Microsoft.Extensions.AI.ChatMessage(ChatRole.System, $"Datos públicos disponibles:\n{catalogContext}");
 
         // Crear un mensaje de usuario con la solicitud actual
-        var userMessage = new ChatMessage(ChatRole.User, request.Message);
+        var userMessage = new Microsoft.Extensions.AI.ChatMessage(ChatRole.User, request.Message);
 
-        // Enviar los mensajes al modelo Gemini Flash y transmitir cada fragmento al cliente
+        // Crear un arreglo de mensajes para enviar al modelo
+        var messages = new[] { systemMessage, userMessage };
+
         httpResponse.ContentType = "text/plain; charset=utf-8";
-        var responseStream = client.GetStreamingResponseAsync(new[] { systemMessage, userMessage }, cancellationToken: ct);
 
-        await foreach (var update in responseStream.WithCancellation(ct))
+        try
         {
-            if (!string.IsNullOrEmpty(update.Text))
+            // Intentar transmitir la respuesta desde Gemini hasta 3 veces en caso de recibir HTTP 503
+            for (var attempt = 1; attempt <= 3; attempt++)
             {
-                await httpResponse.WriteAsync(update.Text, ct);
-                await httpResponse.Body.FlushAsync(ct);
+                // Intentar transmitir la respuesta desde Gemini
+                try {
+                    await StreamResponseAsync(clients.Gemini, messages, httpResponse, ct);
+                    return;
+                }
+                // Manejar el caso de HTTP 503 de Gemini y reintentar hasta 3 veces
+                catch (ClientResultException exception) when (exception.Status == StatusCodes.Status503ServiceUnavailable)
+                {
+                    if (httpResponse.HasStarted)
+                    {
+                        logger.LogWarning("Gemini stream failed with HTTP 503 after response output began; stopping without retry.");
+                        httpResponse.HttpContext.Abort();
+                        return;
+                    }
+                    logger.LogWarning("Gemini returned HTTP 503 on attempt {Attempt} of 3.", attempt);
+                    if (attempt < 3)
+                    {
+                        await Task.Delay(TimeSpan.FromMilliseconds(250 * attempt), ct);
+                    }
+                }
+                // Manejar la cancelación de la solicitud por parte del cliente
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    throw;
+                }
+                // Manejar cualquier otra excepción durante la transmisión desde Gemini
+                catch (Exception exception)
+                {
+                    if (httpResponse.HasStarted)
+                    {
+                        logger.LogError("Gemini stream failed after response output began ({ExceptionType}); stopping the response.", exception.GetType().Name);
+                        httpResponse.HttpContext.Abort();
+                        return;
+                    }
+                    logger.LogError("Gemini stream failed ({ExceptionType}).", exception.GetType().Name);
+                    httpResponse.StatusCode = StatusCodes.Status502BadGateway;
+                    await httpResponse.WriteAsync("El proveedor Gemini no pudo completar la solicitud.", ct);
+                    return;
+                }
             }
+
+            // Si Gemini falla con HTTP 503 en los tres intentos, intentar transmitir la respuesta desde OpenRouter si está configurado
+            if (clients.OpenRouter is null)
+            {
+                logger.LogError("Gemini returned HTTP 503 on all three attempts; OpenRouter is not configured.");
+                httpResponse.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                await httpResponse.WriteAsync(
+                    "Gemini devolvió HTTP 503 en los tres intentos. Configura AI:OpenRouterApiKey (User Secrets o variable de entorno) para habilitar el proveedor alternativo OpenRouter.",
+                    ct);
+                return;
+            }
+
+            // Intentar transmitir la respuesta desde OpenRouter
+            try
+            {
+                await StreamResponseAsync(clients.OpenRouter, messages, httpResponse, ct);
+            }
+            catch (Exception exception)
+            {
+                // Manejar la cancelación de la solicitud por parte del cliente
+                if (ct.IsCancellationRequested && exception is OperationCanceledException)
+                {
+                    return;
+                }
+                // Registrar el error y devolver un mensaje de error al cliente
+                int? upstreamStatus = exception is ClientResultException clientException
+                    ? clientException.Status
+                    : exception is HttpRequestException { StatusCode: not null } requestException
+                        ? (int)requestException.StatusCode.Value
+                        : null;
+                logger.LogError(
+                    "OpenRouter stream failed with upstream status {StatusCode} ({ExceptionType}).",
+                    upstreamStatus,
+                    exception.GetType().Name);
+                if (httpResponse.HasStarted)
+                {
+                    httpResponse.HttpContext.Abort();
+                    return;
+                }
+                httpResponse.StatusCode = StatusCodes.Status502BadGateway;
+                var failureMessage = upstreamStatus.HasValue
+                    ? $"El proveedor alternativo OpenRouter falló con HTTP {upstreamStatus.Value}."
+                    : "El proveedor alternativo OpenRouter no pudo completar la solicitud.";
+                await httpResponse.WriteAsync(failureMessage, ct);
+            }
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            // The client cancelled the request; do not retry or switch providers.
         }
 });
 
 app.Run();
+
+// Método auxiliar para manejar la transmisión de respuestas desde el cliente de chat
+static async Task StreamResponseAsync(
+    IChatClient client,
+    IReadOnlyList<Microsoft.Extensions.AI.ChatMessage> messages,
+    HttpResponse httpResponse,
+    CancellationToken cancellationToken)
+{
+    var responseStream = client.GetStreamingResponseAsync(messages, cancellationToken: cancellationToken);
+    await foreach (var update in responseStream.WithCancellation(cancellationToken))
+    {
+        if (!string.IsNullOrEmpty(update.Text))
+        {
+            await httpResponse.WriteAsync(update.Text, cancellationToken);
+            await httpResponse.Body.FlushAsync(cancellationToken);
+        }
+    }
+}
+
+// Registro de los clientes de chat para inyección de dependencias
+internal sealed record ChatClients(IChatClient Gemini, IChatClient? OpenRouter);
