@@ -1,0 +1,23 @@
+.assistant-markdown > :first-child {
+  margin-top: 0;
+}
+.assistant-markdown > :last-child {
+  margin-bottom: 0;
+}
+.assistant-markdown p,
+.assistant-markdown ul,
+.assistant-markdown ol {
+  margin: 0 0 0.75rem;
+}
+.assistant-markdown ul,
+.assistant-markdown ol {
+  padding-left: 1.5rem;
+}
+.assistant-markdown li + li {
+  margin-top: 0.2rem;
+}
+.assistant-markdown a {
+  color: #0369a1;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}

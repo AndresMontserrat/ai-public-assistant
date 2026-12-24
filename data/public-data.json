@@ -54,60 +54,6 @@
     "actualizado": "2026"
   },
   {
-    "id": "betxi-licencia-obra-mayor",
-    "municipio": "Betxí",
-    "titulo": "Licencia de Obra Mayor",
-    "categoria": "Urbanismo",
-    "descripcion": "Solicitud de autorización para proyectos de construcción, ampliación o modificación que afectan a la estructura, fachada o uso del inmueble.",
-    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
-    "actualizado": "2026"
-  },
-  {
-    "id": "betxi-licencia-actividad",
-    "municipio": "Betxí",
-    "titulo": "Licencia de Actividad y Apertura",
-    "categoria": "Urbanismo",
-    "descripcion": "Tramitación para iniciar actividades comerciales, industriales o de servicios, asegurando el cumplimiento de la normativa urbanística y ambiental.",
-    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
-    "actualizado": "2026"
-  },
-  {
-    "id": "betxi-certificado-eficiencia-energetica",
-    "municipio": "Betxí",
-    "titulo": "Certificado de Eficiencia Energética",
-    "categoria": "Urbanismo",
-    "descripcion": "Obtención del certificado que califica la eficiencia energética de un inmueble, necesario para venta o alquiler según la normativa vigente.",
-    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
-    "actualizado": "2026"
-  },
-  {
-    "id": "betxi-informacion-catastral",
-    "municipio": "Betxí",
-    "titulo": "Información Catastral y Consulta de Datos",
-    "categoria": "Urbanismo",
-    "descripcion": "Acceso a información sobre parcelas, edificaciones y titularidad catastral, incluyendo consultas sobre valores y referencias catastrales.",
-    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
-    "actualizado": "2026"
-  },
-  {
-    "id": "betxi-certificado-empadronamiento",
-    "municipio": "Betxí",
-    "titulo": "Certificado de Empadronamiento",
-    "categoria": "Trámites",
-    "descripcion": "Obtención del certificado que acredita la residencia en el municipio, necesario para diversos trámites administrativos.",
-    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
-    "actualizado": "2026"
-  },
-  {
-    "id": "betxi-solicitud-ayudas-sociales",
-    "municipio": "Betxí",
-    "titulo": "Solicitud de Ayudas Sociales",
-    "categoria": "Subvenciones y Ayudas",
-    "descripcion": "Tramitación para acceder a ayudas económicas y prestaciones sociales destinadas a personas y familias en situación de vulnerabilidad.",
-    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
-    "actualizado": "2026"
-  },
-  {
     "id": "betxi-catalogo-tramites-y-canales",
     "municipio": "Betxí",
     "titulo": "Catálogo municipal de trámites y canales de atención",
@@ -121,9 +67,22 @@
     "municipio": "Betxí",
     "titulo": "Calendario fiscal 2026",
     "categoria": "Fiscalidad y Ordenanzas",
-    "descripcion": "La página municipal publica cuatro períodos de pago voluntario en 2026: del 16 de marzo al 18 de mayo, del 5 de mayo al 6 de julio, del 6 de julio al 7 de septiembre y del 15 de septiembre al 16 de noviembre. El calendario menciona IVTM, IBI urbana y rústica, IAE y tasas relacionadas con residuos, alcantarillado, vados y reserva de espacio. Esta ficha no asigna cada tributo a un período concreto; consulta la página oficial para confirmar el calendario aplicable.",
+    "descripcion": "La página municipal publica cuatro períodos de pago voluntario en 2026 y asigna a cada uno los tributos correspondientes: IVTM; dos fracciones del 50 % del IBI urbano; IBI rústico; IAE; y tasas relacionadas con el tratamiento y recogida de residuos, alcantarillado, vados y reserva de espacio. También indica las fechas de cargo de los recibos domiciliados. Consulta los nodos específicos de cada período para ver sus fechas, tributos y cargo domiciliado.",
     "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
-    "actualizado": "2026"
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "vigencia": "Calendario fiscal 2026",
+    "hechos": [
+      {
+        "texto": "La página publica cuatro períodos de pago voluntario para el municipio de Betxí.",
+        "ubicacion": "Calendari fiscal 2026"
+      },
+      {
+        "texto": "Cada período muestra los tributos asociados y una fecha de cargo de los recibos domiciliados.",
+        "ubicacion": "Tabla de períodes de pagament voluntari"
+      }
+    ]
   },
   {
     "id": "betxi-recaudacion-tributos-contacto",
@@ -132,7 +91,19 @@
     "categoria": "Fiscalidad y Ordenanzas",
     "descripcion": "La página municipal indica que la gestión, inspección y recaudación de los tributos se realiza exclusivamente por la Diputación de Castellón. Publica estos contactos: oficina de Castellón, 964 359 336 / 964 359 451, recacentro@dipcas.es; oficina de Nules, 964 674 501, rnules@dipcas.es; oficina de Onda, 964 674 501, ronda@dipcas.es.",
     "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
-    "actualizado": "2026"
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "hechos": [
+      {
+        "texto": "La gestión, inspección y recaudación de los tributos municipales se realiza exclusivamente por la Diputación de Castellón.",
+        "ubicacion": "Gestió recaptadora de l'Ajuntament de Betxí"
+      },
+      {
+        "texto": "Para deudas no pagadas al terminar el período voluntario, comienza el período ejecutivo y pueden devengarse recargos, intereses de demora y costas.",
+        "ubicacion": "Aviso posterior al calendario fiscal"
+      }
+    ]
   },
   {
     "id": "betxi-ayudas-emergencia-documentacion",
@@ -368,12 +339,12 @@
     "url_fuente": "https://betxi.es/tramits/sol.licituds_generals/Sol%C2%B7licitud%20de%20Llic%C3%A8ncia%20d'Ocupaci%C3%B3%20d'un%20B%C3%A9%20de%20Domini%20P%C3%BAblic.pdf",
     "actualizado": "2026"
   },
-   {
+  {
     "id": "betxi-pru-certificado-digital-accv",
     "municipio": "Betxí",
     "titulo": "Solicitud presencial de certificado digital ACCV en el PRU",
     "categoria": "Certificados digitales",
-    "descripcion": "El Punt de Registre d'Usuari (PRU) del Ayuntamiento de Betxí emite certificados digitales de la ACCV. La solicitud es presencial. Las personas solicitantes deben identificarse con DNI, NIE o pasaporte español vigente; las personas extranjeras deben aportar NIE y pasaporte vigentes. Atención en el Palau Castell de Betxí, Plaça Major 18, de lunes a viernes de 9:00 a 14:00. La página enlaza la información de la ACCV sobre certificados digitales de ciudadanía.",
+    "descripcion": "El Punt de Registre d’Usuari (PRU) del Ayuntamiento de Betxí emite certificados digitales de la ACCV. La solicitud es presencial. Las personas solicitantes deben identificarse con DNI, NIE o pasaporte español vigente; las personas extranjeras deben aportar NIE y pasaporte vigentes. Atención en el Palau Castell de Betxí, Plaça Major 18, de lunes a viernes de 9:00 a 14:00. La página enlaza la información de la ACCV sobre certificados digitales de ciudadanía.",
     "url_fuente": "https://betxi.es/punt-de-registre-dusuari-pru-de-laccv/",
     "actualizado": "2026"
   },
@@ -382,8 +353,234 @@
     "municipio": "Betxí",
     "titulo": "Pago de tributos municipales y períodos voluntarios 2026",
     "categoria": "Fiscalidad y Ordenanzas",
-    "descripcion": "La gestión, inspección y recaudación de los tributos de Betxí corresponde exclusivamente a la Diputación de Castellón. La página municipal publica cuatro períodos voluntarios para 2026: 16 de marzo–18 de mayo, 5 de mayo–6 de julio, 6 de julio–7 de septiembre y 15 de septiembre–16 de noviembre. Incluye IVTM, IBI urbano y rústico, IAE y tasas de residuos, alcantarillado, vados y reserva de espacio, pero la información consultada no permite asignar de forma fiable cada tributo a un período. La página enlaza la sede electrónica del servicio de recaudación y ofrece teléfonos y correos de las oficinas de Castellón, Nules y Onda. Tras vencer el período voluntario sin pagar, la página advierte que comienza el período ejecutivo, con posibles recargos, intereses de demora y costas.",
+    "descripcion": "La gestión, inspección y recaudación de los tributos de Betxí corresponde exclusivamente a la Diputación de Castellón. El calendario voluntario de 2026 asigna a cada período los tributos y fechas de cargo domiciliado, detallados en los nodos correspondientes. La página enlaza la sede electrónica del servicio de recaudación y ofrece los contactos de las oficinas de Castellón, Nules y Onda. Si vence el período voluntario sin que se haya pagado la deuda, comienza el período ejecutivo y pueden devengarse recargos, intereses de demora y costas.",
     "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
-    "actualizado": "2026"
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "vigencia": "Calendario fiscal 2026",
+    "hechos": [
+      {
+        "texto": "La página enlaza la Seu electrònica del Servei de Gestió, Inspecció i Recaptació de la Diputació de Castelló.",
+        "ubicacion": "Diputació de Castelló - Recaptació"
+      },
+      {
+        "texto": "La página ofrece oficinas de atención recaudatoria en Castellón, Nules y Onda.",
+        "ubicacion": "Gestió recaptadora de l'Ajuntament de Betxí"
+      },
+      {
+        "texto": "Si la deuda no se paga dentro del período voluntario, comienza el período ejecutivo; la página advierte de posibles recargos, intereses de demora y costas.",
+        "ubicacion": "Aviso posterior al calendario fiscal"
+      }
+    ]
+  },
+  {
+    "id": "betxi-periodo-pago-tributos-2026-1",
+    "municipio": "Betxí",
+    "titulo": "Primer período voluntario de pago de tributos 2026",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "El primer período voluntario de pago de 2026 va del 16 de marzo al 18 de mayo. La tabla municipal asigna a este período el IVTM (Impuesto de Vehículos de Tracción Mecánica) y señala el 6 de abril como fecha de cargo de los recibos domiciliados.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "vigencia": "Calendario fiscal 2026",
+    "hechos": [
+      {
+        "texto": "Período voluntario: del 16 de marzo al 18 de mayo de 2026.",
+        "ubicacion": "Primer període"
+      },
+      {
+        "texto": "Tributo incluido: Impuesto de Vehículos de Tracción Mecánica (IVTM).",
+        "ubicacion": "Primer període"
+      },
+      {
+        "texto": "Cargo indicado para recibos domiciliados: 6 de abril de 2026.",
+        "ubicacion": "Primer període"
+      }
+    ]
+  },
+  {
+    "id": "betxi-periodo-pago-tributos-2026-2",
+    "municipio": "Betxí",
+    "titulo": "Segundo período voluntario de pago de tributos 2026",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "El segundo período voluntario de pago de 2026 va del 5 de mayo al 6 de julio. La tabla municipal asigna a este período el 50 % del IBI urbano y las tasas de tratamiento de residuos; señala el 5 de junio como fecha de cargo de los recibos domiciliados.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "vigencia": "Calendario fiscal 2026",
+    "hechos": [
+      {
+        "texto": "Período voluntario: del 5 de mayo al 6 de julio de 2026.",
+        "ubicacion": "Segon període"
+      },
+      {
+        "texto": "Tributos incluidos: 50 % del IBI urbano y tasas de tratamiento de residuos.",
+        "ubicacion": "Segon període"
+      },
+      {
+        "texto": "Cargo indicado para recibos domiciliados: 5 de junio de 2026.",
+        "ubicacion": "Segon període"
+      }
+    ]
+  },
+  {
+    "id": "betxi-periodo-pago-tributos-2026-3",
+    "municipio": "Betxí",
+    "titulo": "Tercer período voluntario de pago de tributos 2026",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "El tercer período voluntario de pago de 2026 va del 6 de julio al 7 de septiembre. La tabla municipal asigna a este período el 50 % del IBI urbano, el IBI rústico y las tasas de recogida de residuos; señala el 5 de agosto como fecha de cargo de los recibos domiciliados.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "vigencia": "Calendario fiscal 2026",
+    "hechos": [
+      {
+        "texto": "Período voluntario: del 6 de julio al 7 de septiembre de 2026.",
+        "ubicacion": "Tercer període"
+      },
+      {
+        "texto": "Tributos incluidos: 50 % del IBI urbano, IBI rústico y tasas de recogida de residuos.",
+        "ubicacion": "Tercer període"
+      },
+      {
+        "texto": "Cargo indicado para recibos domiciliados: 5 de agosto de 2026.",
+        "ubicacion": "Tercer període"
+      }
+    ]
+  },
+  {
+    "id": "betxi-periodo-pago-tributos-2026-4",
+    "municipio": "Betxí",
+    "titulo": "Cuarto período voluntario de pago de tributos 2026",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "El cuarto período voluntario de pago de 2026 va del 15 de septiembre al 16 de noviembre. La tabla municipal asigna a este período el IAE (Impuesto de Actividades Económicas) y las tasas de alcantarillado, vados y reserva de espacio; señala el 6 de octubre como fecha de cargo de los recibos domiciliados.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "vigencia": "Calendario fiscal 2026",
+    "hechos": [
+      {
+        "texto": "Período voluntario: del 15 de septiembre al 16 de noviembre de 2026.",
+        "ubicacion": "Quart període"
+      },
+      {
+        "texto": "Tributos incluidos: Impuesto de Actividades Económicas (IAE) y tasas de alcantarillado, vados y reserva de espacio.",
+        "ubicacion": "Quart període"
+      },
+      {
+        "texto": "Cargo indicado para recibos domiciliados: 6 de octubre de 2026.",
+        "ubicacion": "Quart període"
+      }
+    ]
+  },
+  {
+    "id": "betxi-ficha-mantenimiento-terceros-tributos",
+    "municipio": "Betxí",
+    "titulo": "Ficha de mantenimiento de terceros",
+    "categoria": "Trámites",
+    "descripcion": "La página municipal de tributos ofrece una ficha de mantenimiento de terceros en formato ODT. La página no detalla los supuestos de uso ni la documentación necesaria; consulta el formulario o la Diputación de Castellón para confirmar cuándo y cómo presentarlo.",
+    "url_fuente": "https://betxi.es/tramits/tributs/fitxa_manteniment_tercers_bi.odt",
+    "actualizado": "2026",
+    "tipo_fuente": "Formulario enlazado desde página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "hechos": [
+      {
+        "texto": "La página municipal enlaza una ficha de mantenimiento de terceros en formato ODT.",
+        "ubicacion": "Document de manteniment de tercers"
+      },
+      {
+        "texto": "La página no especifica los supuestos de uso ni la documentación requerida para presentar la ficha.",
+        "ubicacion": "Document de manteniment de tercers"
+      }
+    ]
+  },
+  {
+    "id": "betxi-sede-electronica-recaudacion-dipcas",
+    "municipio": "Betxí",
+    "titulo": "Sede electrónica de Gestión, Inspección y Recaudación de Diputación de Castellón",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "La página de tributos de Betxí enlaza la sede electrónica del servicio de Gestión, Inspección y Recaudación de la Diputación de Castellón. La página municipal no especifica qué gestiones concretas ni qué modalidades de pago están disponibles en esa sede; consulta el portal oficial.",
+    "url_fuente": "https://sederecaudacion.dipcas.es/sta/CarpetaPublic/public?APP_CODE=STA&PAGE_CODE=FRONTAL_OVC",
+    "actualizado": "2026",
+    "tipo_fuente": "Portal oficial de Diputación enlazado desde página municipal",
+    "consultado_el": "2026-12-24",
+    "hechos": [
+      {
+        "texto": "El Ayuntamiento enlaza la sede electrónica del servicio de Gestión, Inspección y Recaudación de Diputación de Castellón.",
+        "ubicacion": "Diputació de Castelló - Recaptació"
+      },
+      {
+        "texto": "La página municipal no describe las gestiones concretas ni las modalidades de pago disponibles en el portal.",
+        "ubicacion": "Diputació de Castelló - Recaptació"
+      }
+    ]
+  },
+  {
+    "id": "betxi-recaudacion-oficina-castellon",
+    "municipio": "Betxí",
+    "titulo": "Oficina recaudadora de Castellón",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "Para dudas o aclaraciones sobre la gestión recaudatoria de los tributos de Betxí, la página municipal publica el teléfono 964 359 336 y 964 359 451 y el correo recacentro@dipcas.es para la oficina de Castellón.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "hechos": [
+      {
+        "texto": "Teléfonos de la oficina de Castellón: 964 359 336 y 964 359 451.",
+        "ubicacion": "Oficina de Castelló"
+      },
+      {
+        "texto": "Correo electrónico de la oficina de Castellón: recacentro@dipcas.es.",
+        "ubicacion": "Oficina de Castelló"
+      }
+    ]
+  },
+  {
+    "id": "betxi-recaudacion-oficina-nules",
+    "municipio": "Betxí",
+    "titulo": "Oficina recaudadora de Nules",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "Para dudas o aclaraciones sobre la gestión recaudatoria de los tributos de Betxí, la página municipal publica el teléfono 964 674 501 y el correo rnules@dipcas.es para la oficina de Nules.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "hechos": [
+      {
+        "texto": "Teléfono de la oficina de Nules: 964 674 501.",
+        "ubicacion": "Oficina de Nules"
+      },
+      {
+        "texto": "Correo electrónico de la oficina de Nules: rnules@dipcas.es.",
+        "ubicacion": "Oficina de Nules"
+      }
+    ]
+  },
+  {
+    "id": "betxi-recaudacion-oficina-onda",
+    "municipio": "Betxí",
+    "titulo": "Oficina recaudadora de Onda",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "Para dudas o aclaraciones sobre la gestión recaudatoria de los tributos de Betxí, la página municipal publica el teléfono 964 674 501 y el correo ronda@dipcas.es para la oficina de Onda.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026",
+    "tipo_fuente": "Página oficial municipal",
+    "consultado_el": "2026-12-24",
+    "hechos": [
+      {
+        "texto": "Teléfono de la oficina de Onda: 964 674 501.",
+        "ubicacion": "Oficina d'Onda"
+      },
+      {
+        "texto": "Correo electrónico de la oficina de Onda: ronda@dipcas.es.",
+        "ubicacion": "Oficina d'Onda"
+      }
+    ]
   }
 ]
