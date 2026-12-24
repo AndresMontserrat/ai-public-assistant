@@ -70,10 +70,48 @@ app.MapPost("/api/chat/stream",
         var publicData = await catalogService.LoadPublicDataAsync(ct);
         var catalogContext = string.Join(
             Environment.NewLine,
-            publicData.Select(entry => $"{entry.Municipio} | {entry.Titulo} | {entry.Categoria} | {entry.Descripcion}"));
-        
+            publicData.Select(entry =>
+            {
+                // Construir la evidencia a partir de los hechos o la descripción del registro
+                var evidence = entry.Hechos is { Count: > 0 }
+                    ? string.Join(" | ", entry.Hechos.Select(fact =>
+                        string.IsNullOrWhiteSpace(fact.Ubicacion)
+                            ? fact.Texto
+                            : $"{fact.Ubicacion}: {fact.Texto}"))
+                    : entry.Descripcion;
+
+                // Construir la metadata a partir de los campos opcionales del registro
+                var metadata = string.Join(
+                    " | ",
+                    new[]
+                    {
+                        entry.TipoFuente is null ? null : $"Tipo de fuente: {entry.TipoFuente}",
+                        entry.ConsultadoEl is null ? null : $"Consultado el: {entry.ConsultadoEl}",
+                        entry.Vigencia is null ? null : $"Vigencia: {entry.Vigencia}"
+                    }.Where(value => value is not null));
+
+                return $"{entry.Municipio} | {entry.Titulo} | {entry.Categoria} | {evidence} | Fuente: {entry.UrlFuente} | Actualizado: {entry.Actualizado} | {metadata}";
+            }
+            )
+        );
+            
         // Crear un mensaje del sistema con el contexto del catálogo público
-        var systemMessage = new Microsoft.Extensions.AI.ChatMessage(ChatRole.System, $"Datos públicos disponibles:\n{catalogContext}");
+        var systemMessage = new Microsoft.Extensions.AI.ChatMessage(
+            ChatRole.System,
+            $"""
+            Detecta el idioma principal de la pregunta y responde en ese mismo idioma: castellano, valencià (normativa valenciana) o inglés. Si la pregunta mezcla idiomas, responde en el idioma predominante.
+            Mantén los nombres oficiales y las citas de las fuentes tal como aparecen, y redacta el resto de la respuesta en el idioma detectado.
+            Responde con un tono natural, cercano y claro, evitando fórmulas repetitivas.
+            Basa las afirmaciones sobre Betxí únicamente en los datos públicos incluidos abajo.
+            Cita las fuentes oficiales enlazándolas en Markdown con el título del registro y su URL.
+            Cuando un registro incluya hechos estructurados, priorízalos sobre el resumen. Respeta su ubicación en la fuente y su vigencia; no presentes información anual como vigente fuera del año indicado.
+            Usa Markdown estándar para el formato: escribe las listas con guiones al inicio de línea y aplica negrita con doble asterisco sin escapar esos caracteres. No envuelvas toda la respuesta en un bloque de código.
+            No inventes ni infieras requisitos, importes, plazos o vigencia que no consten en los datos.
+            Si la información solicitada no aparece en los datos, indícalo en el idioma detectado: "No consta en los datos públicos.", "No consta en les dades públiques." o "This information is not available in the public data."
+            Indica la fecha de actualización cuando sea relevante y advierte si la ficha remite a un documento oficial para consultar detalles.
+            Datos públicos disponibles:
+            {catalogContext}
+            """);
 
         // Crear un mensaje de usuario con la solicitud actual
         var userMessage = new Microsoft.Extensions.AI.ChatMessage(ChatRole.User, request.Message);

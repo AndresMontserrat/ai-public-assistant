@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react'; 
+import ReactMarkdown from 'react-markdown';
 import type { ChatMessage, UIState } from './types/chat'; 
 import { streamChat } from './services/api';
+import './App.css';
 
 export const App: React.FC = () => {
   // Initialize state for messages, input value, and UI state
@@ -96,13 +98,13 @@ export const App: React.FC = () => {
             fontSize: '1.5rem', 
             margin: 0, 
             color: '#0f172a' 
-          }}>Asistente de Datos Públicos</h1>
+          }}>Asistent de Dades Públiques</h1>
         <p 
           style={{ color: '#64748b', 
           fontSize: '0.9rem', 
           margin: '4px 0 0' 
           }}> 
-          Consultas sobre Betxí
+          Consultes sobre Betxí · valencià, castellà o anglés · Respostes basades en dades públiques oficials
         </p>
       </header>
     </div>
@@ -120,7 +122,7 @@ export const App: React.FC = () => {
       {messages.length === 0 ? (
         <p 
           style={{ color: '#64748b', textAlign: 'center', marginTop: '140px' }}>
-          Haz tu pregunta
+          Fes una pregunta sobre gestions a Betxí i obtindràs una resposta basada en dades públiques oficiales.
         </p>
       ): messages.map((msg) => (
         <div 
@@ -139,10 +141,15 @@ export const App: React.FC = () => {
               backgroundColor: msg.sender === 'user' ? '#38bdf8' : '#f1f5f9',
               color: msg.sender === 'user' ? '#ffffff' : '#0f172a',
               boxShadow: msg.sender === 'assistant' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
-              whiteSpace: 'pre-wrap',
-              lineHeight: '1.5'
+              whiteSpace: msg.sender === 'user' ? 'pre-wrap' : 'normal',
+              lineHeight: '1.5',
+              textAlign: msg.sender === 'user' ? 'right' : 'left',
             }}>
-            {msg.text || (msg.sender === 'assistant' && uiState === 'loading' ? '...' : '')}
+            {msg.sender === 'assistant' && msg.text ? (
+              <div className="assistant-markdown">
+                <ReactMarkdown>{msg.text}</ReactMarkdown>
+              </div>
+            ) : msg.text || (msg.sender === 'assistant' && uiState === 'loading' ? '...' : '')}
           </div>
         </div>
       ))}
@@ -152,6 +159,8 @@ export const App: React.FC = () => {
       style={{ display: 'flex', gap: '8px' }}>
       <input
         type="text"
+        aria-label="Pregunta en valencià, castellà o anglés"
+        placeholder="Pregunta en valencià, castellà o anglés"
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
         disabled={uiState !== 'idle'}
