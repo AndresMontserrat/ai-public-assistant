@@ -70,10 +70,22 @@ app.MapPost("/api/chat/stream",
         var publicData = await catalogService.LoadPublicDataAsync(ct);
         var catalogContext = string.Join(
             Environment.NewLine,
-            publicData.Select(entry => $"{entry.Municipio} | {entry.Titulo} | {entry.Categoria} | {entry.Descripcion}"));
+            publicData.Select(entry =>
+                $"{entry.Municipio} | {entry.Titulo} | {entry.Categoria} | {entry.Descripcion} | Fuente: {entry.UrlFuente} | Actualizado: {entry.Actualizado}"));
+        
         
         // Crear un mensaje del sistema con el contexto del catálogo público
-        var systemMessage = new Microsoft.Extensions.AI.ChatMessage(ChatRole.System, $"Datos públicos disponibles:\n{catalogContext}");
+        var systemMessage = new Microsoft.Extensions.AI.ChatMessage(
+            ChatRole.System,
+            $"""
+            Responde en español y basa las afirmaciones sobre Betxí únicamente en los datos públicos incluidos abajo.
+            Cita las fuentes oficiales enlazándolas en Markdown con el título del registro y su URL.
+            No inventes ni infieras requisitos, importes, plazos o vigencia que no consten en los datos.
+            Si la información solicitada no aparece en los datos, responde: "No consta en los datos públicos."
+            Indica la fecha de actualización cuando sea relevante y advierte si la ficha remite a un documento oficial para consultar detalles.
+            Datos públicos disponibles:
+            {catalogContext}
+            """);
 
         // Crear un mensaje de usuario con la solicitud actual
         var userMessage = new Microsoft.Extensions.AI.ChatMessage(ChatRole.User, request.Message);

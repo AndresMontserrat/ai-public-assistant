@@ -52,5 +52,338 @@
     "descripcion": "Tramitación para reformas interiores, reparaciones o pequeñas actuaciones constructivas que no alteran la estructura ni la fachada del inmueble.",
     "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
     "actualizado": "2026"
+  },
+  {
+    "id": "betxi-licencia-obra-mayor",
+    "municipio": "Betxí",
+    "titulo": "Licencia de Obra Mayor",
+    "categoria": "Urbanismo",
+    "descripcion": "Solicitud de autorización para proyectos de construcción, ampliación o modificación que afectan a la estructura, fachada o uso del inmueble.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-licencia-actividad",
+    "municipio": "Betxí",
+    "titulo": "Licencia de Actividad y Apertura",
+    "categoria": "Urbanismo",
+    "descripcion": "Tramitación para iniciar actividades comerciales, industriales o de servicios, asegurando el cumplimiento de la normativa urbanística y ambiental.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-certificado-eficiencia-energetica",
+    "municipio": "Betxí",
+    "titulo": "Certificado de Eficiencia Energética",
+    "categoria": "Urbanismo",
+    "descripcion": "Obtención del certificado que califica la eficiencia energética de un inmueble, necesario para venta o alquiler según la normativa vigente.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-informacion-catastral",
+    "municipio": "Betxí",
+    "titulo": "Información Catastral y Consulta de Datos",
+    "categoria": "Urbanismo",
+    "descripcion": "Acceso a información sobre parcelas, edificaciones y titularidad catastral, incluyendo consultas sobre valores y referencias catastrales.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-certificado-empadronamiento",
+    "municipio": "Betxí",
+    "titulo": "Certificado de Empadronamiento",
+    "categoria": "Trámites",
+    "descripcion": "Obtención del certificado que acredita la residencia en el municipio, necesario para diversos trámites administrativos.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-solicitud-ayudas-sociales",
+    "municipio": "Betxí",
+    "titulo": "Solicitud de Ayudas Sociales",
+    "categoria": "Subvenciones y Ayudas",
+    "descripcion": "Tramitación para acceder a ayudas económicas y prestaciones sociales destinadas a personas y familias en situación de vulnerabilidad.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-catalogo-tramites-y-canales",
+    "municipio": "Betxí",
+    "titulo": "Catálogo municipal de trámites y canales de atención",
+    "categoria": "Trámites",
+    "descripcion": "La página municipal enlaza el catálogo electrónico de trámites y formularios normalizados para atención presencial. Enumera trámites de actividades, agua potable, certificado digital, obras y urbanismo, recogida de animales, recogida de muebles y enseres, tributos y pagos, y ocupación de vía pública. Según la información publicada sobre el artículo 14 de la Ley 39/2015, las personas físicas pueden elegir el canal salvo que estén obligadas a relacionarse electrónicamente; las personas jurídicas y otros colectivos indicados en ese artículo deben usar el canal electrónico.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-calendario-fiscal-2026",
+    "municipio": "Betxí",
+    "titulo": "Calendario fiscal 2026",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "La página municipal publica cuatro períodos de pago voluntario en 2026: del 16 de marzo al 18 de mayo, del 5 de mayo al 6 de julio, del 6 de julio al 7 de septiembre y del 15 de septiembre al 16 de noviembre. El calendario menciona IVTM, IBI urbana y rústica, IAE y tasas relacionadas con residuos, alcantarillado, vados y reserva de espacio. Esta ficha no asigna cada tributo a un período concreto; consulta la página oficial para confirmar el calendario aplicable.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-recaudacion-tributos-contacto",
+    "municipio": "Betxí",
+    "titulo": "Gestión recaudatoria y contacto de la Diputación de Castellón",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "La página municipal indica que la gestión, inspección y recaudación de los tributos se realiza exclusivamente por la Diputación de Castellón. Publica estos contactos: oficina de Castellón, 964 359 336 / 964 359 451, recacentro@dipcas.es; oficina de Nules, 964 674 501, rnules@dipcas.es; oficina de Onda, 964 674 501, ronda@dipcas.es.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-ayudas-emergencia-documentacion",
+    "municipio": "Betxí",
+    "titulo": "Ayudas económicas municipales de emergencia",
+    "categoria": "Subvenciones y Ayudas",
+    "descripcion": "El índice municipal de normativa enlaza el documento de Ayudas económicas municipales de emergencia, publicado en el BOP núm. 25 de 26/02/2013. Esta ficha no contiene sus requisitos, cuantías, plazos ni procedimiento; consulta el documento oficial antes de dar esos detalles.",
+    "url_fuente": "https://betxi.es/ordenances/Generals/ajudes_emergencia.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-prestaciones-economicas-individualizadas",
+    "municipio": "Betxí",
+    "titulo": "Prestaciones económicas individualizadas y ayudas de servicios sociales",
+    "categoria": "Subvenciones y Ayudas",
+    "descripcion": "El índice municipal de normativa enlaza el documento de Prestaciones Económicas Individualizadas (PEI) y otras ayudas en materia de servicios sociales. Esta ficha no contiene requisitos, cuantías, plazos ni procedimiento; consulta el documento oficial antes de dar esos detalles.",
+    "url_fuente": "https://betxi.es/ordenances/Generals/prestacions_economiques_individualitzades.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-subvenciones-rehabilitacion-fachadas",
+    "municipio": "Betxí",
+    "titulo": "Subvenciones para rehabilitación de fachadas",
+    "categoria": "Subvenciones y Ayudas",
+    "descripcion": "El índice municipal de normativa enlaza un documento de subvenciones para rehabilitación de fachadas. Esta ficha no contiene requisitos, cuantías, plazos ni procedimiento; consulta el documento oficial antes de dar esos detalles.",
+    "url_fuente": "https://betxi.es/ordenances/Generals/subvencio_fa%C3%A7anes.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-ordenanza-tasa-alcantarillado",
+    "municipio": "Betxí",
+    "titulo": "Ordenanza de la tasa por alcantarillado",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "El índice municipal de ordenanzas fiscales enlaza la ordenanza de la tasa por alcantarillado. Esta ficha no contiene tarifas, exenciones ni condiciones; consulta el documento oficial antes de dar esos detalles.",
+    "url_fuente": "https://betxi.es/ordenances/Fiscals/fiscals_taxes/taxa_clavegueram.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-ordenanza-impuesto-vehiculos",
+    "municipio": "Betxí",
+    "titulo": "Ordenanza del Impuesto de Vehículos de Tracción Mecánica",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "El índice municipal de ordenanzas fiscales enlaza la ordenanza del Impuesto de Vehículos de Tracción Mecánica (IVTM). Esta ficha no contiene tarifas, exenciones ni condiciones; consulta el documento oficial antes de dar esos detalles.",
+    "url_fuente": "https://betxi.es/ordenances/Fiscals/fiscals_impostos/impost_vehicles.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-ordenanza-licencias-urbanisticas",
+    "municipio": "Betxí",
+    "titulo": "Ordenanza de la tasa por tramitación de licencias urbanísticas",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "El índice municipal de ordenanzas fiscales enlaza la tasa por tramitación de licencias urbanísticas. Esta ficha no contiene tarifas, exenciones ni condiciones; consulta el documento oficial antes de dar esos detalles.",
+    "url_fuente": "https://betxi.es/ordenances/Fiscals/fiscals_taxes/taxa_tramit_llicencies_urbanistiques.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-certificado-compatibilidad-urbanistica",
+    "municipio": "Betxí",
+    "titulo": "Certificado de compatibilidad urbanística para actividades",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal de Activitats ofrece una solicitud de certificado de compatibilidad urbanística como trámite previo a los instrumentos de intervención ambiental. El listado no detalla requisitos, documentación ni plazos; consulta el formulario oficial.",
+    "url_fuente": "https://betxi.es/tramits/activitats/sol.licitud_cert_compatibilitat_urbanistica.doc",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-licencia-ambiental",
+    "municipio": "Betxí",
+    "titulo": "Solicitud de licencia ambiental",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal incluye un formulario de solicitud para actividades sujetas a licencia ambiental y también enlaza una hoja resumen. El listado no detalla requisitos, documentación ni plazos; consulta el formulario oficial.",
+    "url_fuente": "https://betxi.es/tramits/activitats/llicenciambiental.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-comunicacion-apertura-licencia-ambiental",
+    "municipio": "Betxí",
+    "titulo": "Comunicación previa de apertura tras licencia ambiental",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal ofrece formularios en valenciano y castellano para comunicar previamente la apertura de una actividad una vez concedida la licencia ambiental. El listado no detalla requisitos, documentación ni plazos; consulta el formulario oficial.",
+    "url_fuente": "https://betxi.es/tramits/activitats/comunicacio_previa_llicencia_ambiental_cat.doc",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-apertura-recreativas-espectaculos",
+    "municipio": "Betxí",
+    "titulo": "Declaración responsable de apertura de actividad recreativa o espectáculo",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal ofrece un formulario de declaración responsable para la apertura de actividades recreativas o espectáculos públicos. También enlaza un modelo de certificado de seguro de responsabilidad civil. El listado no detalla requisitos, documentación ni plazos; consulta los documentos oficiales.",
+    "url_fuente": "https://betxi.es/tramits/activitats/declaracio_obertura_activitat.doc",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-certificado-seguro-responsabilidad-civil",
+    "municipio": "Betxí",
+    "titulo": "Certificado de seguro de responsabilidad civil para actividades recreativas",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal ofrece un modelo de certificado de seguro de responsabilidad civil dentro del apartado de actividades recreativas o espectáculos públicos. El listado no especifica coberturas ni condiciones del seguro; consulta el modelo oficial.",
+    "url_fuente": "https://betxi.es/tramits/activitats/cert_asseg_responsabilitat_civil.doc",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-declaracion-responsable-ambiental",
+    "municipio": "Betxí",
+    "titulo": "Declaración responsable ambiental",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal enlaza el formulario de declaración responsable ambiental publicado por la Generalitat Valenciana como instrumento de intervención ambiental. El listado no detalla requisitos, documentación ni plazos; consulta el formulario oficial.",
+    "url_fuente": "http://www.gva.es/downloads/publicados/IN/27233_BI.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-comunicacion-actividad-innocua",
+    "municipio": "Betxí",
+    "titulo": "Comunicación de actividad inocua",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal enlaza el formulario de comunicación de actividades inocuas publicado por la Generalitat Valenciana como instrumento de intervención ambiental. El listado no detalla requisitos, documentación ni plazos; consulta el formulario oficial.",
+    "url_fuente": "http://www.gva.es/downloads/publicados/IN/27297_BI.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-cambio-titularidad",
+    "municipio": "Betxí",
+    "titulo": "Solicitud de cambio de titularidad de actividad",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal ofrece un formulario de cambio de titularidad en el apartado de instrumentos de intervención ambiental. También enlaza un anexo para comunicar la transmisión de la titularidad de una licencia de apertura. El listado no detalla requisitos, documentación ni plazos; consulta los formularios oficiales.",
+    "url_fuente": "https://betxi.es/tramits/activitats/sol.licitud_canvi_titularitat.doc",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-transmision-licencia-apertura",
+    "municipio": "Betxí",
+    "titulo": "Comunicación de transmisión de la titularidad de licencia de apertura",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal ofrece el Anexo I para comunicar la transmisión de la titularidad de una licencia de apertura. El listado no detalla requisitos, documentación ni plazos; consulta el formulario oficial.",
+    "url_fuente": "https://betxi.es/tramits/activitats/annexI_transmissio_llicencia.doc",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-solicitud-vertidos-agua",
+    "municipio": "Betxí",
+    "titulo": "Solicitud de vertidos de agua",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal ofrece un modelo de solicitud de vertidos de agua entre los documentos relacionados con los instrumentos de intervención ambiental. El listado no detalla requisitos, documentación ni plazos; consulta el formulario oficial.",
+    "url_fuente": "https://betxi.es/tramits/activitats/sol_abocament.doc",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-declaracion-tecnico-redactor",
+    "municipio": "Betxí",
+    "titulo": "Declaración responsable del técnico redactor",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal ofrece un modelo de declaración responsable del técnico redactor entre los documentos relacionados con los instrumentos de intervención ambiental. El listado no detalla requisitos ni alcance de la declaración; consulta el documento oficial.",
+    "url_fuente": "https://betxi.es/tramits/activitats/declaracio_tecnic.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-actividades-ocupacion-via-publica-eventos",
+    "municipio": "Betxí",
+    "titulo": "Autorización de ocupación de vía pública para espectáculos y eventos",
+    "categoria": "Actividades",
+    "descripcion": "La página municipal ofrece una solicitud de autorización para ocupar la vía pública con espectáculos públicos, actividades recreativas y otros eventos públicos. El listado no detalla requisitos, documentación ni plazos; consulta el formulario oficial.",
+    "url_fuente": "https://betxi.es/tramits/activitats/ocupacio_via_publica_espectacles_activitats.doc",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-recogida-animales-compania",
+    "municipio": "Betxí",
+    "titulo": "Aviso y recogida de animales de compañía perdidos o abandonados",
+    "categoria": "Servicios municipales",
+    "descripcion": "El Ayuntamiento presta mediante Corralet el servicio de recogida y control de perros y gatos errantes, perdidos o abandonados, con revisión de microchip y registro del estado del animal. Los avisos se reciben en los teléfonos 609 763 908 y 629 901 291, o en alex@corralet.com y corralet@corralet.com. El servicio funciona todos los días de 8:00 a 21:00; las urgencias fuera de ese horario se comunican a la Policía Local o al personal técnico municipal. Para pérdidas y adopciones, la página municipal enlaza el servicio específico de Corralet.",
+    "url_fuente": "https://betxi.es/recollida-danimals-de-companyia/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-recogida-muebles-voluminosos",
+    "municipio": "Betxí",
+    "titulo": "Recogida domiciliaria de muebles, voluminosos y aparatos electrónicos",
+    "categoria": "Servicios municipales",
+    "descripcion": "El servicio municipal retira en domicilio muebles viejos, enseres domésticos y aparatos eléctricos o electrónicos. No incluye residuos de origen profesional, objetos excesivamente pesados ni objetos que requieran medios mecánicos; los enseres deben dejarse en la fachada, nunca junto a un contenedor. Se solicita en el 964 341 013, indicando nombre, dirección y objetos. El servicio se presta los sábados y atiende solicitudes recibidas antes de las 13:00 del día anterior.",
+    "url_fuente": "https://betxi.es/recollida-de-mobles-i-trastos/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-facsa-alta-suministro-agua",
+    "municipio": "Betxí",
+    "titulo": "Alta del suministro municipal de agua potable con FACSA",
+    "categoria": "Agua potable",
+    "descripcion": "FACSA incluye el alta del suministro entre las gestiones de clientes para Betxí y enlaza una guía de documentación. La página indica que las gestiones pueden realizarse por teléfono o en la oficina virtual; para atención presencial es necesario solicitar cita previa. Consulta la guía o FACSA para confirmar los documentos y condiciones aplicables.",
+    "url_fuente": "https://www.facsa.com/municipios/wp-content/uploads/2026/11/Gestion-Clientes_Betxi_val.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-facsa-baja-suministro-agua",
+    "municipio": "Betxí",
+    "titulo": "Baja del suministro municipal de agua potable con FACSA",
+    "categoria": "Agua potable",
+    "descripcion": "FACSA incluye la baja del suministro entre las gestiones de clientes para Betxí y enlaza una guía de documentación. La página indica que las gestiones pueden realizarse por teléfono o en la oficina virtual; para atención presencial es necesario solicitar cita previa. Consulta la guía o FACSA para confirmar los documentos y condiciones aplicables.",
+    "url_fuente": "https://www.facsa.com/municipios/wp-content/uploads/2026/11/Gestion-Clientes_Betxi_val.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-facsa-cambio-titular-suministro-agua",
+    "municipio": "Betxí",
+    "titulo": "Cambio de titular del suministro municipal de agua potable con FACSA",
+    "categoria": "Agua potable",
+    "descripcion": "FACSA incluye el cambio de titular entre las gestiones de clientes para Betxí y enlaza una guía de documentación. La página indica que las gestiones pueden realizarse por teléfono o en la oficina virtual; para atención presencial es necesario solicitar cita previa. Consulta la guía o FACSA para confirmar los documentos y condiciones aplicables.",
+    "url_fuente": "https://www.facsa.com/municipios/wp-content/uploads/2026/11/Gestion-Clientes_Betxi_val.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-licencia-ocupacion-dominio-publico",
+    "municipio": "Betxí",
+    "titulo": "Licencia de ocupación de un bien de dominio público (SIA 384038)",
+    "categoria": "Trámites",
+    "descripcion": "El trámite permite solicitar licencia para ocupar el dominio público, por ejemplo con un vado, una terraza, mercancías, materiales de construcción, contenedores, andamios o vallas. La ficha municipal indica el código SIA 384038 y permite presentar solicitudes presencialmente o a través de la sede electrónica. La página enlaza modelos de solicitud y las ordenanzas fiscales aplicables.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tramits/sol%c2%b7licitud-de-llicencia-docupacio-dun-be-de-domini-public-guals/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-formulario-licencia-ocupacion-gual",
+    "municipio": "Betxí",
+    "titulo": "Formulario municipal para solicitar licencia de vado",
+    "categoria": "Trámites",
+    "descripcion": "La ficha de la licencia de ocupación del dominio público enlaza este modelo municipal específico para vados. Consulta el formulario y la ordenanza fiscal enlazada en la ficha para conocer los datos y condiciones vigentes.",
+    "url_fuente": "https://betxi.es/tramits/sol.licituds_generals/sol.licitud_gual.pdf",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-formulario-sia-ocupacion-dominio-publico",
+    "municipio": "Betxí",
+    "titulo": "Formulario SIA de licencia de ocupación de dominio público",
+    "categoria": "Trámites",
+    "descripcion": "La ficha municipal enlaza este modelo de solicitud SIA para la licencia de ocupación del dominio público, código SIA 384038. Para ocupación con espectáculos o actividades recreativas también ofrece un modelo municipal específico, registrado en el nodo de autorización de ocupación de vía pública para espectáculos y eventos.",
+    "url_fuente": "https://betxi.es/tramits/sol.licituds_generals/Sol%C2%B7licitud%20de%20Llic%C3%A8ncia%20d'Ocupaci%C3%B3%20d'un%20B%C3%A9%20de%20Domini%20P%C3%BAblic.pdf",
+    "actualizado": "2026"
+  },
+   {
+    "id": "betxi-pru-certificado-digital-accv",
+    "municipio": "Betxí",
+    "titulo": "Solicitud presencial de certificado digital ACCV en el PRU",
+    "categoria": "Certificados digitales",
+    "descripcion": "El Punt de Registre d'Usuari (PRU) del Ayuntamiento de Betxí emite certificados digitales de la ACCV. La solicitud es presencial. Las personas solicitantes deben identificarse con DNI, NIE o pasaporte español vigente; las personas extranjeras deben aportar NIE y pasaporte vigentes. Atención en el Palau Castell de Betxí, Plaça Major 18, de lunes a viernes de 9:00 a 14:00. La página enlaza la información de la ACCV sobre certificados digitales de ciudadanía.",
+    "url_fuente": "https://betxi.es/punt-de-registre-dusuari-pru-de-laccv/",
+    "actualizado": "2026"
+  },
+  {
+    "id": "betxi-pago-tributos-municipales",
+    "municipio": "Betxí",
+    "titulo": "Pago de tributos municipales y períodos voluntarios 2026",
+    "categoria": "Fiscalidad y Ordenanzas",
+    "descripcion": "La gestión, inspección y recaudación de los tributos de Betxí corresponde exclusivamente a la Diputación de Castellón. La página municipal publica cuatro períodos voluntarios para 2026: 16 de marzo–18 de mayo, 5 de mayo–6 de julio, 6 de julio–7 de septiembre y 15 de septiembre–16 de noviembre. Incluye IVTM, IBI urbano y rústico, IAE y tasas de residuos, alcantarillado, vados y reserva de espacio, pero la información consultada no permite asignar de forma fiable cada tributo a un período. La página enlaza la sede electrónica del servicio de recaudación y ofrece teléfonos y correos de las oficinas de Castellón, Nules y Onda. Tras vencer el período voluntario sin pagar, la página advierte que comienza el período ejecutivo, con posibles recargos, intereses de demora y costas.",
+    "url_fuente": "https://betxi.es/lajuntament/administracio/tributs/",
+    "actualizado": "2026"
   }
 ]
