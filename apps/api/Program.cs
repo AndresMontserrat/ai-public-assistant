@@ -29,6 +29,11 @@ if (string.IsNullOrWhiteSpace(apiKey))
 // Inyectar el servicio de catálogo JSON de datos públicos 
 builder.Services.AddSingleton(new JsonCatalogService(
     Path.Combine(AppContext.BaseDirectory, "data", "public-data.json")));
+builder.Services.AddHttpClient<PdfCatalogService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(20);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("ai-public-assistant/1.0");
+});
 
 // Configurar el cliente de Google AI Studio mediante el endpoint compatible de OpenAI 
 var openAiOptions = new OpenAIClientOptions { 
@@ -62,6 +67,7 @@ app.MapPost("/api/chat/stream",
         ChatRequest request, 
         ChatClients clients, 
         JsonCatalogService catalogService, 
+        PdfCatalogService pdfCatalogService,
         HttpResponse httpResponse, 
         ILogger<Program> logger,
         CancellationToken ct) => {
@@ -91,9 +97,32 @@ app.MapPost("/api/chat/stream",
                     }.Where(value => value is not null));
 
                 return $"{entry.Municipio} | {entry.Titulo} | {entry.Categoria} | {evidence} | Fuente: {entry.UrlFuente} | Actualizado: {entry.Actualizado} | {metadata}";
-            }
-            )
+            })
         );
+        //TO-DO: Crear objeto para almacenar municipios, sus variantes de nombre y sus dominios asociados, para poder filtrar los documentos PDF oficiales por municipio y dominio. Por ejemplo: Betxí, Betxí (Castelló), Betxí (Castellón) -> betxi.es, betxi.com, betxi.org, etc.
+        string[] locations = new[] { "Betxí", "Betxí, Castellón", "Betxí (Castellón)", "Betxí (Castelló)", "Betxí, Castelló", "Betxí, España", "Betxí, Spain" };
+        // Cargar el contenido de los documentos PDF oficiales a partir de la colección de datos públicos y filtrar por dominio "betxi.es"
+        var pdfDocuments = await pdfCatalogService.LoadPdfContextAsync(publicData, "betxi.es", ct);
+        if (pdfDocuments.Count > 0)
+        {
+            logger.LogInformation("Se cargaron {Count} documentos PDF oficiales desde el catálogo público.", pdfDocuments.Count);
+        }
+        else
+        {
+            logger.LogInformation("No se encontraron documentos PDF oficiales en el catálogo público para el dominio 'betxi.es'.");
+        }
+        var pdfContext = pdfDocuments.Count == 0
+            ? "No se pudo cargar texto adicional de documentos PDF oficiales."
+            : string.Join(
+                Environment.NewLine,
+                pdfDocuments.Select(document =>
+                    $"""
+                    Documento PDF oficial: {document.Title}
+                    Fuente: {document.Url}
+                    Páginas: {document.PageCount}
+                    Texto extraído:
+                    {document.Text}
+                    """));
             
         // Crear un mensaje del sistema con el contexto del catálogo público
         var systemMessage = new Microsoft.Extensions.AI.ChatMessage(
@@ -102,15 +131,20 @@ app.MapPost("/api/chat/stream",
             Detecta el idioma principal de la pregunta y responde en ese mismo idioma: castellano, valencià (normativa valenciana) o inglés. Si la pregunta mezcla idiomas, responde en el idioma predominante.
             Mantén los nombres oficiales y las citas de las fuentes tal como aparecen, y redacta el resto de la respuesta en el idioma detectado.
             Responde con un tono natural, cercano y claro, evitando fórmulas repetitivas.
-            Basa las afirmaciones sobre Betxí únicamente en los datos públicos incluidos abajo.
+            Basa las afirmaciones sobre {string.Join(", ", locations)} únicamente en los datos públicos incluidos abajo.
             Cita las fuentes oficiales enlazándolas en Markdown con el título del registro y su URL.
             Cuando un registro incluya hechos estructurados, priorízalos sobre el resumen. Respeta su ubicación en la fuente y su vigencia; no presentes información anual como vigente fuera del año indicado.
             Usa Markdown estándar para el formato: escribe las listas con guiones al inicio de línea y aplica negrita con doble asterisco sin escapar esos caracteres. No envuelvas toda la respuesta en un bloque de código.
             No inventes ni infieras requisitos, importes, plazos o vigencia que no consten en los datos.
             Si la información solicitada no aparece en los datos, indícalo en el idioma detectado: "No consta en los datos públicos.", "No consta en les dades públiques." o "This information is not available in the public data."
             Indica la fecha de actualización cuando sea relevante y advierte si la ficha remite a un documento oficial para consultar detalles.
+            Si se incluye texto extraído de documentos PDF oficiales, úsalo para responder detalles como tarifas, exenciones, requisitos, procedimiento o IBAN.
+            Solo atribuye al documento datos que aparezcan literalmente en su texto extraído. No reconstruyas ni completes IBAN, cuentas bancarias, importes, cifras, artículos o fechas.
+            Si el texto del PDF no contiene el dato solicitado, indícalo igual que con el resto del catálogo y remite a la fuente oficial. No afirmes que un documento contiene un dato si no fue cargado o no aparece en su texto.
             Datos públicos disponibles:
             {catalogContext}
+            Texto adicional extraído de documentos PDF oficiales:
+            {pdfContext}
             """);
 
         // Crear un mensaje de usuario con la solicitud actual
@@ -128,7 +162,9 @@ app.MapPost("/api/chat/stream",
             {
                 // Intentar transmitir la respuesta desde Gemini
                 try {
+                    logger.LogInformation("Attempting to stream response from Gemini (attempt {Attempt} of 3).", attempt);
                     await StreamResponseAsync(clients.Gemini, messages, httpResponse, ct);
+                    logger.LogInformation("Gemini stream completed successfully on attempt {Attempt}.", attempt);
                     return;
                 }
                 // Manejar el caso de HTTP 503 de Gemini y reintentar hasta 3 veces
@@ -144,11 +180,13 @@ app.MapPost("/api/chat/stream",
                     if (attempt < 3)
                     {
                         await Task.Delay(TimeSpan.FromMilliseconds(250 * attempt), ct);
+                        logger.LogInformation("Retrying Gemini stream (attempt {NextAttempt} of 3).", attempt + 1);
                     }
                 }
                 // Manejar la cancelación de la solicitud por parte del cliente
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
+                    logger.LogInformation("Request was canceled by the client; stopping Gemini stream.");
                     throw;
                 }
                 // Manejar cualquier otra excepción durante la transmisión desde Gemini
@@ -181,13 +219,16 @@ app.MapPost("/api/chat/stream",
             // Intentar transmitir la respuesta desde OpenRouter
             try
             {
+                logger.LogInformation("Attempting to stream response from OpenRouter as a fallback.");
                 await StreamResponseAsync(clients.OpenRouter, messages, httpResponse, ct);
+                logger.LogInformation("OpenRouter stream completed successfully.");
             }
             catch (Exception exception)
             {
                 // Manejar la cancelación de la solicitud por parte del cliente
                 if (ct.IsCancellationRequested && exception is OperationCanceledException)
                 {
+                    logger.LogInformation("Request was canceled by the client; stopping OpenRouter stream.");
                     return;
                 }
                 // Registrar el error y devolver un mensaje de error al cliente
@@ -214,6 +255,7 @@ app.MapPost("/api/chat/stream",
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
+            logger.LogInformation("Request was canceled by the client; stopping OpenRouter stream.");
             // The client cancelled the request; do not retry or switch providers.
         }
 });
